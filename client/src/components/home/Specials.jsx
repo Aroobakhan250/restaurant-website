@@ -82,13 +82,16 @@ export default function Specials() {
           {specials.map((dish) => (
             <div key={dish.id} className="glass-card menu-card special-card" style={styles.card}>
               {/* Image & Badge */}
-              <div
-                style={{
-                  ...styles.cardImg,
-                  backgroundImage: `url(${dish.img})`,
-                }}
-                className="menu-card-img-wrap special-card-img"
-              >
+              <div className="menu-card-img-wrap special-card-img">
+                <img
+                  src={dish.img}
+                  alt={dish.name}
+                  loading="lazy"
+                  className="menu-card-img"
+                  onError={(e) => {
+                    e.currentTarget.src = "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80";
+                  }}
+                />
                 <div style={styles.imgOverlay} />
                 <span style={styles.tagBadge} className="menu-card-cat-badge">{dish.tag}</span>
                 <span style={styles.timeBadge} className="menu-card-time-badge">
