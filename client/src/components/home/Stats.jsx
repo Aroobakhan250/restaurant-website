@@ -16,7 +16,7 @@ export default function Stats() {
     <section className="section" style={styles.section}>
       <div className="container">
         <div style={styles.wrapper} className="glass-card">
-          <div style={styles.grid}>
+          <div className="z-stats-grid">
             {stats.map((s) => (
               <StatItem
                 key={s.id}
@@ -80,11 +80,6 @@ const styles = {
     background: "linear-gradient(135deg, rgba(23, 28, 42, 0.9), rgba(15, 18, 28, 0.95))",
     border: "1px solid rgba(245, 158, 11, 0.25)",
     boxShadow: "0 20px 50px rgba(0, 0, 0, 0.5)",
-  },
-  grid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 150px), 1fr))",
-    gap: "20px",
   },
   item: {
     display: "flex",

@@ -90,33 +90,18 @@ export default function Categories() {
         </div>
 
         {/* Grid */}
-        <div style={styles.grid} className="categories-2-col-grid">
+        <div className="z-cat-grid">
           {categories.map((cat) => (
-            <Link
-              key={cat.id}
-              to={`/menu?cat=${encodeURIComponent(cat.id)}`}
-              style={styles.card}
-              className="glass-card"
-            >
-              <div
-                style={{
-                  ...styles.imageWrapper,
-                  backgroundImage: `url(${cat.image})`,
-                }}
-              >
-                <div style={styles.imageOverlay} />
-                <span style={styles.badge}>{cat.badge}</span>
-                <span style={styles.countPill}>{cat.count}</span>
+            <Link key={cat.id} to={`/menu?cat=${encodeURIComponent(cat.id)}`} className="z-card z-cat">
+              <img src={cat.image} alt="" loading="lazy" className="z-cat-img" />
+              <div className="z-cat-shade" />
+              <span className="z-cat-badge">{cat.badge}</span>
+              <div className="z-cat-info">
+                <span className="z-cat-count">{cat.count}</span>
+                <h3 className="z-cat-title">{cat.title}</h3>
+                <p className="z-cat-desc">{cat.desc}</p>
               </div>
-
-              <div style={styles.content}>
-                <h3 style={styles.title}>{cat.title}</h3>
-                <p style={styles.desc}>{cat.desc}</p>
-                <div style={styles.footerRow}>
-                  <span style={styles.exploreLink}>View Dishes</span>
-                  <span style={styles.arrowCircle}>→</span>
-                </div>
-              </div>
+              <span className="z-cat-arrow" aria-hidden="true">→</span>
             </Link>
           ))}
         </div>
@@ -129,99 +114,5 @@ const styles = {
   section: {
     background: "#0c0e14",
     position: "relative",
-  },
-  grid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-    gap: "clamp(12px, 2.5vw, 26px)",
-  },
-  card: {
-    display: "flex",
-    flexDirection: "column",
-    textDecoration: "none",
-    overflow: "hidden",
-    borderRadius: "20px",
-    cursor: "pointer",
-  },
-  imageWrapper: {
-    height: "180px",
-    backgroundSize: "cover",
-    backgroundPosition: "center",
-    position: "relative",
-    overflow: "hidden",
-    transition: "transform 0.4s ease",
-  },
-  imageOverlay: {
-    position: "absolute",
-    inset: 0,
-    background: "linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(12,14,20,0.85) 100%)",
-  },
-  badge: {
-    position: "absolute",
-    top: "14px",
-    left: "14px",
-    zIndex: 2,
-    background: "rgba(12, 14, 20, 0.75)",
-    border: "1px solid rgba(245, 158, 11, 0.4)",
-    color: "#fbbf24",
-    padding: "4px 10px",
-    borderRadius: "999px",
-    fontSize: "11px",
-    fontWeight: 700,
-    backdropFilter: "blur(6px)",
-  },
-  countPill: {
-    position: "absolute",
-    bottom: "12px",
-    right: "14px",
-    zIndex: 2,
-    background: "rgba(0, 0, 0, 0.65)",
-    color: "#e2e8f0",
-    padding: "3px 8px",
-    borderRadius: "6px",
-    fontSize: "11px",
-    fontWeight: 600,
-  },
-  content: {
-    padding: "20px",
-    display: "flex",
-    flexDirection: "column",
-    flex: 1,
-  },
-  title: {
-    fontSize: "18px",
-    fontWeight: 800,
-    color: "#ffffff",
-    marginBottom: "6px",
-  },
-  desc: {
-    fontSize: "13px",
-    color: "#94a3b8",
-    lineHeight: 1.5,
-    marginBottom: "16px",
-    flex: 1,
-  },
-  footerRow: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    borderTop: "1px solid rgba(255, 255, 255, 0.06)",
-    paddingTop: "12px",
-  },
-  exploreLink: {
-    fontSize: "13px",
-    fontWeight: 700,
-    color: "#fbbf24",
-  },
-  arrowCircle: {
-    width: "28px",
-    height: "28px",
-    borderRadius: "50%",
-    background: "rgba(245, 158, 11, 0.15)",
-    color: "#fbbf24",
-    display: "grid",
-    placeItems: "center",
-    fontSize: "14px",
-    fontWeight: 800,
   },
 };

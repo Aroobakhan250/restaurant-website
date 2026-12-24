@@ -42,15 +42,15 @@ export default function WhyChooseUs() {
         </div>
 
         {/* Pillars Grid */}
-        <div style={styles.grid}>
+        <div className="z-why-grid">
           {pillars.map((item, idx) => (
-            <div key={idx} className="glass-card" style={styles.card}>
-              <div style={styles.cardTop}>
-                <div style={styles.iconCircle}>{item.icon}</div>
-                <span style={styles.badge}>{item.badge}</span>
+            <div key={idx} className="glass-card z-card z-why">
+              <div className="z-why-top">
+                <div className="z-why-icon">{item.icon}</div>
+                <span className="z-why-badge">{item.badge}</span>
               </div>
-              <h3 style={styles.title}>{item.title}</h3>
-              <p style={styles.desc}>{item.desc}</p>
+              <h3 className="z-why-title">{item.title}</h3>
+              <p className="z-why-desc">{item.desc}</p>
             </div>
           ))}
         </div>
@@ -62,55 +62,5 @@ export default function WhyChooseUs() {
 const styles = {
   section: {
     background: "#0c0e14",
-  },
-  grid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 250px), 1fr))",
-    gap: "20px",
-  },
-  card: {
-    padding: "clamp(22px, 3.5vw, 32px) clamp(18px, 3.5vw, 26px)",
-    display: "flex",
-    flexDirection: "column",
-    borderRadius: "22px",
-    position: "relative",
-  },
-  cardTop: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    marginBottom: "20px",
-  },
-  iconCircle: {
-    width: "56px",
-    height: "56px",
-    borderRadius: "16px",
-    background: "linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.05))",
-    border: "1px solid rgba(245, 158, 11, 0.35)",
-    display: "grid",
-    placeItems: "center",
-    fontSize: "26px",
-    boxShadow: "0 8px 20px rgba(245, 158, 11, 0.15)",
-  },
-  badge: {
-    fontSize: "11px",
-    fontWeight: 800,
-    textTransform: "uppercase",
-    letterSpacing: "1px",
-    color: "#f59e0b",
-    background: "rgba(245, 158, 11, 0.1)",
-    padding: "4px 10px",
-    borderRadius: "999px",
-  },
-  title: {
-    fontSize: "20px",
-    fontWeight: 800,
-    color: "#ffffff",
-    marginBottom: "12px",
-  },
-  desc: {
-    fontSize: "14px",
-    color: "#94a3b8",
-    lineHeight: 1.65,
   },
 };

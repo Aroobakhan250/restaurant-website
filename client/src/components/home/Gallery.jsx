@@ -31,7 +31,7 @@ export default function Gallery() {
       id: 5,
       title: "Royal Creamy Fettuccine Alfredo",
       category: "Italian",
-      url: "https://images.unsplash.com/photo-1621996346565-e3d5d6281691?auto=format&fit=crop&w=800&q=80",
+      url: "/images/specials/pasta.jpg",
     },
     {
       id: 6,
@@ -92,24 +92,23 @@ export default function Gallery() {
         </div>
 
         {/* Gallery Masonry-like Grid */}
-        <div style={styles.grid} className="universal-3-col-grid">
+        <div className="z-gallery-grid">
           {filtered.map((item) => (
             <div
               key={item.id}
-              className="glass-card"
-              style={styles.card}
+              className="glass-card z-card z-gallery-tile"
               onClick={() => setActiveImage(item)}
             >
               <img
                 src={item.url}
                 alt={item.title}
                 loading="lazy"
-                style={styles.img}
+                className="z-gallery-img"
               />
-              <div style={styles.overlay}>
-                <span style={styles.categoryBadge}>{item.category}</span>
-                <h4 style={styles.dishTitle}>{item.title}</h4>
-                <span style={styles.viewBadge}>
+              <div className="z-gallery-overlay">
+                <span className="z-gallery-cat">{item.category}</span>
+                <h4 className="z-gallery-title">{item.title}</h4>
+                <span className="z-gallery-view">
                   <EyeIcon size={14} color="#94a3b8" />
                   <span style={{ marginLeft: "6px" }}>View Full Image</span>
                 </span>
@@ -170,54 +169,6 @@ const styles = {
     cursor: "pointer",
     border: "1px solid",
     transition: "all 0.2s ease",
-  },
-  grid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-    gap: "clamp(8px, 1.8vw, 18px)",
-  },
-  card: {
-    position: "relative",
-    height: "clamp(220px, 35vw, 260px)",
-    borderRadius: "20px",
-    overflow: "hidden",
-    cursor: "pointer",
-  },
-  img: {
-    width: "100%",
-    height: "100%",
-    objectFit: "cover",
-    display: "block",
-    transition: "transform 0.4s ease",
-  },
-  overlay: {
-    position: "absolute",
-    inset: 0,
-    background: "linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(12,14,20,0.9) 100%)",
-    padding: "20px",
-    display: "flex",
-    flexDirection: "column",
-    justifyContent: "flex-end",
-    transition: "opacity 0.2s ease",
-  },
-  categoryBadge: {
-    fontSize: "11px",
-    fontWeight: 800,
-    textTransform: "uppercase",
-    letterSpacing: "1px",
-    color: "#fbbf24",
-    marginBottom: "4px",
-  },
-  dishTitle: {
-    fontSize: "16px",
-    fontWeight: 800,
-    color: "#ffffff",
-    marginBottom: "10px",
-  },
-  viewBadge: {
-    fontSize: "12px",
-    color: "#94a3b8",
-    fontWeight: 600,
   },
   lightboxContent: {
     maxWidth: "850px",

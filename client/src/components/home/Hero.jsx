@@ -16,7 +16,7 @@ export default function Hero() {
   };
 
   return (
-    <section style={styles.heroSection}>
+    <section style={styles.heroSection} className="z-hero">
       {/* Dark Ambient & Vignette Overlays over /images/hero.jpg */}
       <div style={styles.gradientOverlay} />
       <div style={styles.vignetteOverlay} />
@@ -38,7 +38,7 @@ export default function Hero() {
           </h1>
 
           {/* Subtitle / Description */}
-          <p style={styles.heroSubtitle}>
+          <p style={styles.heroSubtitle} className="z-hero-sub">
             Immerse yourself in an extraordinary culinary journey. Savor hand-selected fresh 
             ingredients, time-honored artisanal recipes, and a warm, luxurious ambience designed 
             for unforgettable memories.
@@ -52,7 +52,7 @@ export default function Hero() {
               </span>
               <input
                 type="text"
-                placeholder="Search menu dishes (e.g. Biryani, Karahi, Pasta, Burger, Pizza)..."
+                placeholder="Search Biryani, Pizza, Burger..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 style={styles.searchInput}

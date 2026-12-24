@@ -56,12 +56,12 @@ export default function Navbar() {
         <div className="container" style={styles.inner}>
           {/* Brand Logo */}
           <Link to="/" style={styles.brand}>
-            <div style={styles.logoBadge}>
+            <div style={styles.logoBadge} className="z-logo-badge">
               <span style={styles.crown}>Z</span>
             </div>
             <div>
-              <div style={styles.brandTitle}>ZAFFRON</div>
-              <div style={styles.brandSub}>ARTISAN & FINE DINING</div>
+              <div style={styles.brandTitle} className="z-brand-title">ZAFFRON</div>
+              <div style={styles.brandSub} className="z-brand-sub">ARTISAN & FINE DINING</div>
             </div>
           </Link>
 
@@ -85,7 +85,7 @@ export default function Navbar() {
           </nav>
 
           {/* Right Action Buttons */}
-          <div style={styles.actions}>
+          <div style={styles.actions} className="z-nav-actions">
             <Link to="/reservation" className="btn-ghost nav-reserve-link" style={styles.reserveBtn}>
               <CalendarIcon size={13} color="#fbbf24" />
               <span>Book Table</span>
@@ -94,12 +94,12 @@ export default function Navbar() {
             {/* Cart Trigger */}
             <button
               onClick={toggleCart}
-              style={styles.cartBtn}
+              style={styles.cartBtn} className="z-cart-btn"
               title="Open Cart"
               aria-label="View Shopping Cart"
             >
               <CartIcon size={16} color="#fbbf24" />
-              <span style={styles.cartText}>Cart</span>
+              <span style={styles.cartText} className="z-cart-text">Cart</span>
               <span style={styles.cartBadge}>{cartCount}</span>
             </button>
 

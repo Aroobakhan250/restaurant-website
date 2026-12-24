@@ -79,8 +79,8 @@ export default function Contact() {
         </div>
 
         {/* Contact Cards Grid */}
-        <div style={styles.cardsGrid}>
-          <div className="glass-card" style={styles.contactCard}>
+        <div style={styles.cardsGrid} className="z-contact-grid">
+          <div className="glass-card z-card z-contact" style={styles.contactCard}>
             <div style={styles.cardIcon}>
               <MapPinIcon size={22} color="#f59e0b" />
             </div>
@@ -98,7 +98,7 @@ export default function Contact() {
             </a>
           </div>
 
-          <div className="glass-card" style={styles.contactCard}>
+          <div className="glass-card z-card z-contact" style={styles.contactCard}>
             <div style={styles.cardIcon}>
               <PhoneIcon size={22} color="#f59e0b" />
             </div>
@@ -118,7 +118,7 @@ export default function Contact() {
             </a>
           </div>
 
-          <div className="glass-card" style={styles.contactCard}>
+          <div className="glass-card z-card z-contact" style={styles.contactCard}>
             <div style={styles.cardIcon}>
               <ClockIcon size={22} color="#f59e0b" />
             </div>
@@ -134,7 +134,7 @@ export default function Contact() {
             </div>
           </div>
 
-          <div className="glass-card" style={styles.contactCard}>
+          <div className="glass-card z-card z-contact" style={styles.contactCard}>
             <div style={styles.cardIcon}>
               <MailIcon size={22} color="#f59e0b" />
             </div>

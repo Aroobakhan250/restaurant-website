@@ -95,9 +95,9 @@ export default function About() {
             </p>
           </div>
 
-          <div style={styles.milestoneGrid}>
+          <div className="z-mile-grid">
             {milestones.map((m, idx) => (
-              <div key={idx} className="glass-card" style={styles.milestoneCard}>
+              <div key={idx} className="glass-card z-card z-mile">
                 <div style={styles.yearBadge}>{m.year}</div>
                 <h3 style={{ fontSize: "18px", color: "#fff", margin: "14px 0 8px" }}>{m.title}</h3>
                 <p style={{ fontSize: "13px", color: "#94a3b8", lineHeight: 1.6, margin: 0 }}>
@@ -118,16 +118,16 @@ export default function About() {
             </p>
           </div>
 
-          <div style={styles.teamGrid} className="universal-3-col-grid">
+          <div className="z-team-grid">
             {team.map((chef, idx) => (
-              <div key={idx} className="glass-card" style={styles.teamCard}>
-                <div style={styles.chefImgWrap}>
-                  <img src={chef.img} alt={chef.name} style={styles.chefPhoto} />
+              <div key={idx} className="glass-card z-card z-team">
+                <div className="z-team-photo">
+                  <img src={chef.img} alt={chef.name} />
                 </div>
-                <div style={{ padding: "20px" }}>
+                <div className="z-team-body">
                   <span style={styles.chefRole}>{chef.role}</span>
-                  <h3 style={{ fontSize: "18px", color: "#fff", margin: "6px 0 10px" }}>{chef.name}</h3>
-                  <p style={{ fontSize: "13px", color: "#94a3b8", lineHeight: 1.6, margin: 0 }}>
+                  <h3 className="z-team-name">{chef.name}</h3>
+                  <p className="z-team-bio">
                     {chef.bio}
                   </p>
                 </div>
@@ -226,15 +226,6 @@ const styles = {
     borderRadius: "26px",
     display: "block",
   },
-  milestoneGrid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
-    gap: "18px",
-  },
-  milestoneCard: {
-    padding: "24px 20px",
-    borderRadius: "22px",
-  },
   yearBadge: {
     display: "inline-block",
     padding: "4px 14px",
@@ -243,24 +234,6 @@ const styles = {
     color: "#fbbf24",
     fontWeight: 900,
     fontSize: "14px",
-  },
-  teamGrid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-    gap: "clamp(10px, 2vw, 22px)",
-  },
-  teamCard: {
-    borderRadius: "22px",
-    overflow: "hidden",
-  },
-  chefImgWrap: {
-    height: "260px",
-    overflow: "hidden",
-  },
-  chefPhoto: {
-    width: "100%",
-    height: "100%",
-    objectFit: "cover",
   },
   chefRole: {
     fontSize: "11px",

@@ -78,7 +78,7 @@ export default function Specials() {
         </div>
 
         {/* Grid */}
-        <div style={styles.grid} className="dish-3-col-grid universal-3-col-grid">
+        <div className="z-specials-grid">
           {specials.map((dish) => (
             <div key={dish.id} className="glass-card menu-card special-card" style={styles.card}>
               {/* Image & Badge */}
@@ -103,7 +103,7 @@ export default function Specials() {
               {/* Body */}
               <div style={styles.body} className="menu-card-body">
                 <div style={styles.metaRow} className="menu-card-title-row">
-                  <span style={styles.category}>{dish.category}</span>
+                  <span style={styles.category} className="z-dish-category">{dish.category}</span>
                   <span style={styles.rating} className="menu-card-rating">
                     <StarIcon size={12} />
                     <span>{dish.rating} ({dish.reviews})</span>

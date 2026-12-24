@@ -25,7 +25,7 @@ export default function OfferBanner() {
             <h3 style={styles.title} className="serif">
               Enjoy Flat <span className="gold-text">20% Discount</span> on All Platters & Mains!
             </h3>
-            <p style={styles.desc}>
+            <p style={styles.desc} className="z-offer-desc">
               Order your favorite charcoal grills, creamy handis, or woodfired pizzas. Apply coupon code at checkout or copy below to activate directly.
             </p>
 
