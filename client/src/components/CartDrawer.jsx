@@ -695,7 +695,7 @@ export default function CartDrawer() {
                       showToast("Website browsing unlocked! Tracking runs live below.");
                     }}
                     className="btn-primary"
-                    style={{ flex: 1, padding: "12px", minWidth: "180px" }}
+                    style={{ flex: 1, padding: "12px 16px", minWidth: "180px", whiteSpace: "normal", textAlign: "center", lineHeight: 1.3 }}
                   >
                     🌐 Browse Website (Track Live)
                   </button>
